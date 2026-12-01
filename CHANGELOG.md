@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.33](https://github.com/dachrisch/energy.consumption/compare/v3.25.32...v3.25.33) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @playwright/test to v1.65.2 ([#846](https://github.com/dachrisch/energy.consumption/issues/846)) ([66ff718](https://github.com/dachrisch/energy.consumption/commit/66ff718fd01f6ca731af552ba6a27877344197cb))
+
 ## [3.25.32](https://github.com/dachrisch/energy.consumption/compare/v3.25.31...v3.25.32) (2026-11-30)
 
 
