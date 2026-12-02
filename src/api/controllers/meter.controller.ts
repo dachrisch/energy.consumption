@@ -60,7 +60,13 @@ export async function handleMeterItem({ req, res, userId, path }: RouteParams) {
       res.end(JSON.stringify({ error: formatZodError(result.error) }));
       return;
     }
-    const updated = await Meter.findOneAndUpdate({ _id: id }, { $set: result.data }, { new: true }).setOptions({ userId });
+    const { name, meterNumber, type, unit } = result.data;
+    const updates: Record<string, string> = {};
+    if (name !== undefined) { updates.name = String(name); }
+    if (meterNumber !== undefined) { updates.meterNumber = String(meterNumber); }
+    if (type !== undefined) { updates.type = String(type); }
+    if (unit !== undefined) { updates.unit = String(unit); }
+    const updated = await Meter.findOneAndUpdate({ _id: id }, { $set: updates }, { new: true }).setOptions({ userId });
     
     // Recalculate stats for the user after updating a meter
     await recalculateUserStats(userId);

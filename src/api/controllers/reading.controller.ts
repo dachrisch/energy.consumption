@@ -209,7 +209,12 @@ export async function handleReadingItem({ req, res, userId, path }: RouteParams)
       res.end(JSON.stringify({ error: formatZodError(result.error) }));
       return;
     }
-    const updated = await Reading.findOneAndUpdate({ _id: id }, { $set: result.data }, { new: true }).setOptions({ userId });
+    const { value, date, kind } = result.data;
+    const updates: Record<string, unknown> = {};
+    if (value !== undefined) { updates.value = Number(value); }
+    if (date !== undefined) { updates.date = new Date(date.getTime()); }
+    if (kind !== undefined) { updates.kind = String(kind); }
+    const updated = await Reading.findOneAndUpdate({ _id: id }, { $set: updates }, { new: true }).setOptions({ userId });
     if (!updated) {
       res.statusCode = 404;
       res.end(JSON.stringify({ error: 'Reading not found' }));

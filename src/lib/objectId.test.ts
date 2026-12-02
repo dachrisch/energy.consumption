@@ -11,10 +11,10 @@ describe('parseObjectId', () => {
     expect(parsed?.toHexString()).toBe(hex);
   });
 
-  it('returns an existing ObjectId unchanged', () => {
+  it('accepts an existing ObjectId', () => {
     const id = new mongoose.Types.ObjectId();
 
-    expect(parseObjectId(id)).toBe(id);
+    expect(parseObjectId(id)?.equals(id)).toBe(true);
   });
 
   it('rejects an invalid string', () => {

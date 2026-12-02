@@ -16,16 +16,16 @@ export const objectIdSchema = z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid ID 
  * is the shape CodeQL recognises as a NoSQL-injection sanitizer.
  */
 export function parseObjectId(value: unknown): mongoose.Types.ObjectId | null {
-  if (value instanceof mongoose.Types.ObjectId) {
-    return value;
-  }
-  if (typeof value !== 'string') {
+  if (typeof value === 'string') {
+    if (!objectIdSchema.safeParse(value).success) {
+      return null;
+    }
+    if (mongoose.Types.ObjectId.isValid(value)) {
+      return new mongoose.Types.ObjectId(value);
+    }
     return null;
   }
-  if (!objectIdSchema.safeParse(value).success) {
-    return null;
-  }
-  if (mongoose.Types.ObjectId.isValid(value)) {
+  if (value instanceof mongoose.Types.ObjectId && mongoose.Types.ObjectId.isValid(value)) {
     return new mongoose.Types.ObjectId(value);
   }
   return null;
