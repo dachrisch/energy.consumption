@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.37](https://github.com/dachrisch/energy.consumption/compare/v3.25.36...v3.25.37) (2026-12-02)
+
+
+### Bug Fixes
+
+* build typed update documents (CodeQL js/sql-injection) ([#854](https://github.com/dachrisch/energy.consumption/issues/854)) ([b582dfd](https://github.com/dachrisch/energy.consumption/commit/b582dfdb12a0f08b83c73b40d8682c5feb2b5fe4))
+
 ## [3.25.36](https://github.com/dachrisch/energy.consumption/compare/v3.25.35...v3.25.36) (2026-12-02)
 
 
