@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.36](https://github.com/dachrisch/energy.consumption/compare/v3.25.35...v3.25.36) (2026-12-02)
+
+
+### Bug Fixes
+
+* validate ids before querying (CodeQL js/sql-injection) ([#852](https://github.com/dachrisch/energy.consumption/issues/852)) ([d7d597d](https://github.com/dachrisch/energy.consumption/commit/d7d597d40d5951a94e401b02169f1371ff3aa9f4))
+
 ## [3.25.35](https://github.com/dachrisch/energy.consumption/compare/v3.25.34...v3.25.35) (2026-12-02)
 
 
