@@ -4,6 +4,7 @@ import Contract from '../../models/Contract';
 import { RouteParams, sanitizeString } from '../utils';
 import { meterSchema, formatZodError } from '../validation';
 import { recalculateUserStats } from '../../lib/recalculationService';
+import { parseObjectId } from '../../lib/objectId';
 
 export async function handleMeters({ req, res, userId, url }: RouteParams) {
   if (req.method === 'GET') {
@@ -32,7 +33,7 @@ export async function handleMeters({ req, res, userId, url }: RouteParams) {
 }
 
 export async function handleMeterItem({ req, res, userId, path }: RouteParams) {
-  const id = sanitizeString(path.split('/').pop());
+  const id = parseObjectId(sanitizeString(path.split('/').pop()));
   if (!id) {
     res.statusCode = 400;
     res.end(JSON.stringify({ error: 'Invalid ID' }));
@@ -41,9 +42,9 @@ export async function handleMeterItem({ req, res, userId, path }: RouteParams) {
 
   if (req.method === 'DELETE') {
     await Promise.all([
-      Reading.deleteMany({ meterId: { $eq: id } }).setOptions({ userId }),
-      Contract.deleteMany({ meterId: { $eq: id } }).setOptions({ userId }),
-      Meter.deleteOne({ _id: { $eq: id } }).setOptions({ userId })
+      Reading.deleteMany({ meterId: id }).setOptions({ userId }),
+      Contract.deleteMany({ meterId: id }).setOptions({ userId }),
+      Meter.deleteOne({ _id: id }).setOptions({ userId })
     ]);
     
     // Recalculate stats for the user after deleting a meter
@@ -59,7 +60,13 @@ export async function handleMeterItem({ req, res, userId, path }: RouteParams) {
       res.end(JSON.stringify({ error: formatZodError(result.error) }));
       return;
     }
-    const updated = await Meter.findOneAndUpdate({ _id: { $eq: id } }, { $set: result.data }, { new: true }).setOptions({ userId });
+    const { name, meterNumber, type, unit } = result.data;
+    const updates: Record<string, string> = {};
+    if (name !== undefined) { updates.name = String(name); }
+    if (meterNumber !== undefined) { updates.meterNumber = String(meterNumber); }
+    if (type !== undefined) { updates.type = String(type); }
+    if (unit !== undefined) { updates.unit = String(unit); }
+    const updated = await Meter.findOneAndUpdate({ _id: id }, { $set: updates }, { new: true }).setOptions({ userId });
     
     // Recalculate stats for the user after updating a meter
     await recalculateUserStats(userId);

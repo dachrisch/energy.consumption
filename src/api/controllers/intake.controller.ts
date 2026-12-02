@@ -25,6 +25,7 @@ import type { DriveClientLike } from '../../lib/google/drive';
 import { folderYear, processDocument } from '../../lib/intake/processDocument';
 import { classifyReading, computeVariance, expectedCostForBill, findMeterByNumber, periodDays } from '../../lib/intake/reconcile';
 import { findActiveOrLastContract } from '../../lib/pricing';
+import { parseObjectId } from '../../lib/objectId';
 
 function callbackUrl(): string {
   return process.env.GOOGLE_CALLBACK_URL ?? 'http://localhost:3000/api/google/callback';
@@ -908,8 +909,9 @@ async function assignDocumentSupplier(
     res.statusCode = 404; res.end(JSON.stringify({ error: 'Document not found' })); return;
   }
 
-  const supplier = supplierId
-    ? await Supplier.findOne({ _id: supplierId }).setOptions({ userId }).lean()
+  const supplierObjectId = supplierId ? parseObjectId(supplierId) : null;
+  const supplier = supplierObjectId
+    ? await Supplier.findOne({ _id: supplierObjectId }).setOptions({ userId }).lean()
     : null;
   if (supplierId && !supplier) {
     res.statusCode = 404; res.end(JSON.stringify({ error: 'Supplier not found' })); return;
