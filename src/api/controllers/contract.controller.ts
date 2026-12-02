@@ -180,8 +180,26 @@ export async function handleContractItem({ req, res, userId, path }: RouteParams
     return;
   }
 
-  const { supplierId, supplierName, providerName, ...fields } = result.data;
-  const updateFields: Record<string, unknown> = { ...fields };
+  const {
+    supplierId, supplierName, providerName,
+    meterId, basePrice, workingPrice, startDate, endDate,
+  } = result.data;
+  const updateFields: Record<string, unknown> = {};
+  if (meterId !== undefined) {
+    const updateMeterId = parseObjectId(meterId);
+    if (!updateMeterId) {
+      res.statusCode = 400;
+      res.end(JSON.stringify({ error: 'Invalid ID' }));
+      return;
+    }
+    updateFields.meterId = updateMeterId;
+  }
+  if (basePrice !== undefined) { updateFields.basePrice = Number(basePrice); }
+  if (workingPrice !== undefined) { updateFields.workingPrice = Number(workingPrice); }
+  if (startDate !== undefined) { updateFields.startDate = new Date(startDate.getTime()); }
+  if (endDate !== undefined) {
+    updateFields.endDate = endDate === null ? null : new Date(endDate.getTime());
+  }
   if (supplierId || supplierName || providerName) {
     try {
       const supplier = await resolveSupplierIdentity(userId, { supplierId, supplierName, providerName });
