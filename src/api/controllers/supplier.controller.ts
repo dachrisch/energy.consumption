@@ -124,11 +124,21 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
     if (!result.success) {
       res.statusCode = 400; res.end(JSON.stringify({ error: formatZodError(result.error) })); return;
     }
-    const updates: Record<string, unknown> = { ...result.data };
-    if (result.data.name !== undefined) {
-      const cleaned = cleanSupplierName(result.data.name);
+    const { name, senders, subjectHints, gmailQuery } = result.data;
+    const updates: Record<string, unknown> = {};
+    if (name !== undefined) {
+      const cleaned = cleanSupplierName(String(name));
       updates.name = cleaned;
       updates.nameKey = normalizeSupplierName(cleaned);
+    }
+    if (senders !== undefined) {
+      updates.senders = senders.map((sender) => String(sender));
+    }
+    if (subjectHints !== undefined) {
+      updates.subjectHints = subjectHints.map((hint) => String(hint));
+    }
+    if (gmailQuery !== undefined) {
+      updates.gmailQuery = gmailQuery === null ? null : String(gmailQuery);
     }
     try {
       const updated = await Supplier.findOneAndUpdate(
