@@ -6,6 +6,7 @@ import Bill from '../../models/Bill';
 import { RouteParams } from '../utils';
 import { supplierSchema, supplierUpdateSchema, formatZodError } from '../validation';
 import { cleanSupplierName, findOrCreateSupplier, loadSupplierOverview } from '../../lib/supplierService';
+import { parseObjectId } from '../../lib/objectId';
 import {
   handleIntakeSync, handleIntakeItems, handleIntakeBills, handleIntakeDocuments,
 } from './intake.controller';
@@ -66,6 +67,10 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
   if (!id) {
     res.statusCode = 400; res.end(JSON.stringify({ error: 'Invalid supplier id' })); return;
   }
+  const supplierObjectId = parseObjectId(id);
+  if (!supplierObjectId) {
+    res.statusCode = 400; res.end(JSON.stringify({ error: 'Invalid supplier id' })); return;
+  }
 
   const action = actionFromPath(path);
   if (action === 'sync') {
@@ -101,8 +106,8 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
 
   if (req.method === 'GET') {
     const [supplier, contracts, overview] = await Promise.all([
-      Supplier.findById(id).setOptions({ userId }).lean(),
-      Contract.find({ supplierId: id }).setOptions({ userId }).populate('meterId').sort({ startDate: -1 }),
+      Supplier.findById(supplierObjectId).setOptions({ userId }).lean(),
+      Contract.find({ supplierId: supplierObjectId }).setOptions({ userId }).populate('meterId').sort({ startDate: -1 }),
       loadSupplierOverview(userId),
     ]);
     if (!supplier) {
@@ -127,7 +132,7 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
     }
     try {
       const updated = await Supplier.findOneAndUpdate(
-        { _id: id },
+        { _id: supplierObjectId },
         { $set: updates },
         { new: true },
       ).setOptions({ userId });
@@ -148,7 +153,7 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
   }
 
   if (req.method === 'DELETE') {
-    const contracts = await Contract.countDocuments({ supplierId: id }).setOptions({ userId });
+    const contracts = await Contract.countDocuments({ supplierId: supplierObjectId }).setOptions({ userId });
     if (contracts > 0) {
       res.statusCode = 409;
       res.end(JSON.stringify({ error: 'Remove this supplier\'s contracts first' }));
@@ -156,14 +161,14 @@ export async function handleSupplierItem(params: RouteParams): Promise<void> {
     }
     // Keep the ingested history; it becomes unassigned instead of dangling.
     await ProviderDocument.updateMany(
-      { supplierId: id },
+      { supplierId: supplierObjectId },
       { $unset: { supplierId: '' } },
     ).setOptions({ userId });
     await Bill.updateMany(
-      { supplierId: id },
+      { supplierId: supplierObjectId },
       { $unset: { supplierId: '' } },
     ).setOptions({ userId });
-    await Supplier.deleteOne({ _id: id }).setOptions({ userId });
+    await Supplier.deleteOne({ _id: supplierObjectId }).setOptions({ userId });
     res.statusCode = 200; res.end(JSON.stringify({ message: 'Deleted' }));
     return;
   }

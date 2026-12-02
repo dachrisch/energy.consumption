@@ -1,15 +1,17 @@
+import mongoose from 'mongoose';
 import Contract from '../../models/Contract';
 import { RouteParams, sanitizeString } from '../utils';
 import { contractSchema, contractUpdateSchema, formatZodError } from '../validation';
 import { recalculateUserStats } from '../../lib/recalculationService';
 import { resolveSupplierIdentity } from '../../lib/supplierService';
+import { parseObjectId } from '../../lib/objectId';
 
 interface OverlapParams {
-  meterId: string;
+  meterId: mongoose.Types.ObjectId;
   userId: string;
   start: Date;
   end: Date | null;
-  excludeId?: string;
+  excludeId?: mongoose.Types.ObjectId;
 }
 
 async function checkContractOverlap(params: OverlapParams): Promise<string | null> {
@@ -67,10 +69,16 @@ export async function handleContracts({ req, res, userId, url }: RouteParams) {
     }
 
     const { meterId, startDate, endDate, supplierId, supplierName, providerName } = result.data;
+    const overlapMeterId = parseObjectId(meterId);
+    if (!overlapMeterId) {
+      res.statusCode = 400;
+      res.end(JSON.stringify({ error: 'Invalid ID' }));
+      return;
+    }
     
     // Validate overlaps
     const overlapError = await checkContractOverlap({
-      meterId, 
+      meterId: overlapMeterId,
       userId, 
       start: startDate, 
       end: endDate ?? null
@@ -108,7 +116,7 @@ export async function handleContracts({ req, res, userId, url }: RouteParams) {
 }
 
 async function validateContractUpdate(
-  id: string, 
+  id: mongoose.Types.ObjectId,
   userId: string, 
   data: { startDate?: Date; endDate?: Date | null; meterId?: string }
 ): Promise<string | null> {
@@ -122,8 +130,13 @@ async function validateContractUpdate(
     return null;
   }
 
+  const overlapMeterId = meterId ? parseObjectId(meterId) : parseObjectId(current.meterId);
+  if (!overlapMeterId) {
+    return null;
+  }
+
   return checkContractOverlap({
-    meterId: meterId || String(current.meterId),
+    meterId: overlapMeterId,
     userId, 
     start: startDate || current.startDate, 
     end: endDate === undefined ? (current.endDate ?? null) : endDate,
@@ -132,7 +145,7 @@ async function validateContractUpdate(
 }
 
 export async function handleContractItem({ req, res, userId, path }: RouteParams) {
-  const id = sanitizeString(path.split('/').pop());
+  const id = parseObjectId(sanitizeString(path.split('/').pop()));
   if (!id) {
     res.statusCode = 400;
     res.end(JSON.stringify({ error: 'Invalid ID' }));
@@ -140,7 +153,7 @@ export async function handleContractItem({ req, res, userId, path }: RouteParams
   }
 
   if (req.method === 'DELETE') {
-    await Contract.deleteOne({ _id: { $eq: id } }).setOptions({ userId });
+    await Contract.deleteOne({ _id: id }).setOptions({ userId });
     
     // Recalculate stats for the user after deleting a contract
     await recalculateUserStats(userId);
@@ -182,7 +195,7 @@ export async function handleContractItem({ req, res, userId, path }: RouteParams
   }
 
   const updated = await Contract.findOneAndUpdate(
-    { _id: { $eq: id } },
+    { _id: id },
     { $set: updateFields },
     { new: true },
   ).setOptions({ userId });

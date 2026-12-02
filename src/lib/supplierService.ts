@@ -1,6 +1,7 @@
 import Supplier, { normalizeSupplierName } from '../models/Supplier';
 import Contract from '../models/Contract';
 import ProviderDocument from '../models/ProviderDocument';
+import { parseObjectId } from './objectId';
 
 export interface SupplierIdentityInput {
   supplierId?: string | null;
@@ -48,7 +49,11 @@ export async function resolveSupplierIdentity(
   input: SupplierIdentityInput,
 ) {
   if (input.supplierId) {
-    const supplier = await Supplier.findOne({ _id: input.supplierId }).setOptions({ userId });
+    const supplierId = parseObjectId(input.supplierId);
+    if (!supplierId) {
+      throw new Error('Supplier not found');
+    }
+    const supplier = await Supplier.findOne({ _id: supplierId }).setOptions({ userId });
     if (!supplier) {
       throw new Error('Supplier not found');
     }

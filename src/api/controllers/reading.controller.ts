@@ -6,6 +6,7 @@ import { processBulkReadings, processUnifiedImport } from '../../lib/readingServ
 import { RouteParams, sanitizeString } from '../utils';
 import { readingSchema, bulkReadingSchema, unifiedExportSchema, formatZodError } from '../validation';
 import { recalculateUserStats } from '../../lib/recalculationService';
+import { parseObjectId } from '../../lib/objectId';
 
 export async function exportReadingsAsJson(userId: string, meterId?: string) {
   let meterQuery = {};
@@ -185,7 +186,7 @@ export async function handleReadings({ req, res, userId, url }: RouteParams) {
 }
 
 export async function handleReadingItem({ req, res, userId, path }: RouteParams) {
-  const id = sanitizeString(path.split('/').pop());
+  const id = parseObjectId(sanitizeString(path.split('/').pop()));
   if (!id) {
     res.statusCode = 400;
     res.end(JSON.stringify({ error: 'Invalid ID' }));
@@ -193,7 +194,7 @@ export async function handleReadingItem({ req, res, userId, path }: RouteParams)
   }
 
   if (req.method === 'DELETE') {
-    await Reading.deleteOne({ _id: { $eq: id } }).setOptions({ userId });
+    await Reading.deleteOne({ _id: id }).setOptions({ userId });
     
     // Recalculate stats for the user after deleting a reading
     await recalculateUserStats(userId);
@@ -208,7 +209,7 @@ export async function handleReadingItem({ req, res, userId, path }: RouteParams)
       res.end(JSON.stringify({ error: formatZodError(result.error) }));
       return;
     }
-    const updated = await Reading.findOneAndUpdate({ _id: { $eq: id } }, { $set: result.data }, { new: true }).setOptions({ userId });
+    const updated = await Reading.findOneAndUpdate({ _id: id }, { $set: result.data }, { new: true }).setOptions({ userId });
     if (!updated) {
       res.statusCode = 404;
       res.end(JSON.stringify({ error: 'Reading not found' }));
