@@ -1,0 +1,6 @@
+---
+# Deploy bundle for the energy monitor (pinned in cda/servyy-container).
+compose:
+  pull: missing
+env:
+  - {src: env/.env.j2, dest: energy.env}

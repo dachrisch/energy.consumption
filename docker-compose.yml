@@ -1,0 +1,28 @@
+services:
+  energy:
+    image: dachrisch/energy.consumption:latest
+    container_name: ${COMPOSE_PROJECT_NAME}.energy
+    # Image ships a 10s healthcheck; override only the interval (Docker keeps
+    # the image's test). Each check is a docker exec, ~2.8/s host-wide, and this
+    # 4-core box is queue-bound: history/2026-10-30_load-alert-tuning.md.
+    healthcheck:
+      interval: 30s
+    restart: unless-stopped
+    env_file:
+      - .env           # Generic variables (SERVICE_HOST, etc.)
+      - energy.env     # Service-specific secrets
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${SERVICE_NAME}.tls=true
+      - traefik.http.routers.${SERVICE_NAME}.rule=Host(`${SERVICE_HOST}`)
+      - traefik.http.routers.${SERVICE_NAME}.tls.certresolver=letsencryptdnsresolver
+      - traefik.http.routers.${SERVICE_NAME}.middlewares=crawler-ratelimit@file
+      - traefik.http.routers.${SERVICE_NAME}_local_qualified.rule=Host(`${SERVICE_NAME}.${LOCAL_HOSTNAME}`)
+      - traefik.http.routers.${SERVICE_NAME}_local_qualified.entrypoints=web
+      - com.centurylinklabs.watchtower.scope=dev
+
+networks:
+  proxy:
+    external: true
