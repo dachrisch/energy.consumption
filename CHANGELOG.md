@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.39](https://github.com/dachrisch/energy.consumption/compare/v3.25.38...v3.25.39) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency googleapis to v191 ([fb689c4](https://github.com/dachrisch/energy.consumption/commit/fb689c4a49412d017bf0ade6b36acf353c165c07))
+
 ## [3.25.38](https://github.com/dachrisch/energy.consumption/compare/v3.25.37...v3.25.38) (2026-12-05)
 
 
