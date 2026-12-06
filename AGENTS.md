@@ -120,3 +120,7 @@ Other top-level directories carry no separate agent rules: `scripts/` (dev, migr
 - **Issue:** When navigating to `/contracts/add?meterId=<id>` from the Meters page, the meter dropdown was not pre-selecting the linked meter.
 - **Solution:** Modified the effect to depend on both `searchParams.meterId` and the `meters()` resource.
 - **File:** `src/pages/AddContract.tsx` (lines 64-70).
+
+## Memory
+
+This repo participates in the shared agent-memory system (project_id `energy-consumption`). Agents may append short, secret-free notes via the `memory_append` MCP tool (kind e.g. `fact`, `decision`) and sync with `python3 ~/.local/bin/agent-memory-sync.py --repo ~/dev/agent-memory --sync`. See `~/dev/agent-memory/README.md` for the note format and project_id mapping. Never put secrets, tokens, absolute paths, or links in notes.
