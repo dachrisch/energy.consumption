@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.39](https://github.com/dachrisch/energy.consumption/compare/v3.25.38...v3.25.39) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency chart.js to v4.6.3 ([#861](https://github.com/dachrisch/energy.consumption/issues/861)) ([c65cefc](https://github.com/dachrisch/energy.consumption/commit/c65cefc3109d13a69fd186bf6f428c094814cf94))
+* **deps:** update dependency googleapis to v191 ([fb689c4](https://github.com/dachrisch/energy.consumption/commit/fb689c4a49412d017bf0ade6b36acf353c165c07))
+* **deps:** update dependency mongodb-memory-server to v11.5.0 ([#864](https://github.com/dachrisch/energy.consumption/issues/864)) ([f92768b](https://github.com/dachrisch/energy.consumption/commit/f92768b7a244437db66deacb0ef0581309d760bc))
+* **deps:** update dependency oxlint to v1.97.0 ([#862](https://github.com/dachrisch/energy.consumption/issues/862)) ([84be4f3](https://github.com/dachrisch/energy.consumption/commit/84be4f35b8a118a38a5fb3715a39aa9ccdf2c10f))
+* **deps:** update dependency vite to v8.4.2 ([#863](https://github.com/dachrisch/energy.consumption/issues/863)) ([7b50cbd](https://github.com/dachrisch/energy.consumption/commit/7b50cbd3c1ebebb0acac1919b01ed1a46d5f66e9))
+
 ## [3.25.38](https://github.com/dachrisch/energy.consumption/compare/v3.25.37...v3.25.38) (2026-12-05)
 
 
