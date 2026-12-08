@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.40](https://github.com/dachrisch/energy.consumption/compare/v3.25.39...v3.25.40) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency helmet to v8.3.1 ([#865](https://github.com/dachrisch/energy.consumption/issues/865)) ([472388a](https://github.com/dachrisch/energy.consumption/commit/472388aa683271b877e170f6c64c7f6339cfb64e))
+* **deps:** update dependency mongodb-memory-server to v12 ([#868](https://github.com/dachrisch/energy.consumption/issues/868)) ([2980c13](https://github.com/dachrisch/energy.consumption/commit/2980c135b857aa99c1cb2c110d381fb0215e6898))
+* **deps:** update dependency mongoose to v9.13.3 ([#866](https://github.com/dachrisch/energy.consumption/issues/866)) ([373bedb](https://github.com/dachrisch/energy.consumption/commit/373bedbf59466b6cd6fb31c75b2ec86b43e6f130))
+
 ## [3.25.39](https://github.com/dachrisch/energy.consumption/compare/v3.25.38...v3.25.39) (2026-12-08)
 
 
