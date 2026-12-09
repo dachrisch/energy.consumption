@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.41](https://github.com/dachrisch/energy.consumption/compare/v3.25.40...v3.25.41) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency helmet to v9 ([#869](https://github.com/dachrisch/energy.consumption/issues/869)) ([7006d3a](https://github.com/dachrisch/energy.consumption/commit/7006d3acf7c62d2b6792f1e0500892157a0f3cd5))
+
 ## [3.25.40](https://github.com/dachrisch/energy.consumption/compare/v3.25.39...v3.25.40) (2026-12-08)
 
 
