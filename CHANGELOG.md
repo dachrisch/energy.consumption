@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.43](https://github.com/dachrisch/energy.consumption/compare/v3.25.42...v3.25.43) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** bump ip-address, browserslist, baseline-browser-mapping to patched versions ([#873](https://github.com/dachrisch/energy.consumption/issues/873)) ([5fd94a2](https://github.com/dachrisch/energy.consumption/commit/5fd94a22e9df60f790aff07e1280d7ccddc426cd))
+
 ## [3.25.42](https://github.com/dachrisch/energy.consumption/compare/v3.25.41...v3.25.42) (2026-12-09)
 
 
