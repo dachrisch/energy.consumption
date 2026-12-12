@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.44](https://github.com/dachrisch/energy.consumption/compare/v3.25.43...v3.25.44) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @playwright/test to v1.66.0 ([#878](https://github.com/dachrisch/energy.consumption/issues/878)) ([62a65a0](https://github.com/dachrisch/energy.consumption/commit/62a65a0020dad787ad7a54acd59d9bec61fa0974))
+* **deps:** update dependency express-rate-limit to v8.7.6 ([#875](https://github.com/dachrisch/energy.consumption/issues/875)) ([d533a01](https://github.com/dachrisch/energy.consumption/commit/d533a016a8da6b56fe88dacba9f2e0e76d3b2505))
+* **deps:** update dependency jsdom to v31.1.0 ([#876](https://github.com/dachrisch/energy.consumption/issues/876)) ([cbc82ce](https://github.com/dachrisch/energy.consumption/commit/cbc82ce34f6fc548902198f80a5a166ffc735b06))
+* **deps:** update dependency jsdom to v31.2.0 ([#879](https://github.com/dachrisch/energy.consumption/issues/879)) ([0232e82](https://github.com/dachrisch/energy.consumption/commit/0232e82e19d34734c463b7037d0cf212a21a2cac))
+* **deps:** update dependency solid-js to v1.9.21 ([#880](https://github.com/dachrisch/energy.consumption/issues/880)) ([cd33b10](https://github.com/dachrisch/energy.consumption/commit/cd33b101a43c49d8bbe152fd98dcf5649c36229c))
+
 ## [3.25.43](https://github.com/dachrisch/energy.consumption/compare/v3.25.42...v3.25.43) (2026-12-10)
 
 
