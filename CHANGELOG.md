@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.45](https://github.com/dachrisch/energy.consumption/compare/v3.25.44...v3.25.45) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency jsdom to v31.3.0 ([#881](https://github.com/dachrisch/energy.consumption/issues/881)) ([79771f8](https://github.com/dachrisch/energy.consumption/commit/79771f8a2cd1f011438984ae3638536d345472a6))
+
 ## [3.25.44](https://github.com/dachrisch/energy.consumption/compare/v3.25.43...v3.25.44) (2026-12-12)
 
 
