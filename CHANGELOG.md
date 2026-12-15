@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.47](https://github.com/dachrisch/energy.consumption/compare/v3.25.46...v3.25.47) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency oxlint to v1.98.0 ([#887](https://github.com/dachrisch/energy.consumption/issues/887)) ([dd86164](https://github.com/dachrisch/energy.consumption/commit/dd861647f981f9afadf66b6f0add2e2e6bfd815e))
+
 ## [3.25.46](https://github.com/dachrisch/energy.consumption/compare/v3.25.45...v3.25.46) (2026-12-14)
 
 
