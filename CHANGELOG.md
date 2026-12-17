@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.50](https://github.com/dachrisch/energy.consumption/compare/v3.25.49...v3.25.50) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency typescript to v7.1.2 ([#893](https://github.com/dachrisch/energy.consumption/issues/893)) ([7c486bb](https://github.com/dachrisch/energy.consumption/commit/7c486bb9862fabbcfd2bbc080564c8da1f2899da))
+
 ## [3.25.49](https://github.com/dachrisch/energy.consumption/compare/v3.25.48...v3.25.49) (2026-12-15)
 
 
