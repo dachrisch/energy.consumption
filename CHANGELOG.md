@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.52](https://github.com/dachrisch/energy.consumption/compare/v3.25.51...v3.25.52) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency mongodb-memory-server to v12.1.0 ([#897](https://github.com/dachrisch/energy.consumption/issues/897)) ([7f443f7](https://github.com/dachrisch/energy.consumption/commit/7f443f7497d34b079f6b7f26c50f3de289bcb187))
+
 ## [3.25.51](https://github.com/dachrisch/energy.consumption/compare/v3.25.50...v3.25.51) (2026-12-18)
 
 
