@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.57](https://github.com/dachrisch/energy.consumption/compare/v3.25.56...v3.25.57) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update semver to patched versions ([#907](https://github.com/dachrisch/energy.consumption/issues/907)) ([d248888](https://github.com/dachrisch/energy.consumption/commit/d24888883f9adb93e6391af1d6645462fb705928))
+
 ## [3.25.56](https://github.com/dachrisch/energy.consumption/compare/v3.25.55...v3.25.56) (2026-12-24)
 
 
