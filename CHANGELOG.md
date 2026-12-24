@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.56](https://github.com/dachrisch/energy.consumption/compare/v3.25.55...v3.25.56) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency chart.js to v4.6.4 ([#905](https://github.com/dachrisch/energy.consumption/issues/905)) ([2a28294](https://github.com/dachrisch/energy.consumption/commit/2a282949a386ebb20ecc5bde46b8217ee779d881))
+
 ## [3.25.55](https://github.com/dachrisch/energy.consumption/compare/v3.25.54...v3.25.55) (2026-12-24)
 
 
