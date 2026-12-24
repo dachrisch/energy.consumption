@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.55](https://github.com/dachrisch/energy.consumption/compare/v3.25.54...v3.25.55) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency vite to v8.4.6 ([#903](https://github.com/dachrisch/energy.consumption/issues/903)) ([e7573b4](https://github.com/dachrisch/energy.consumption/commit/e7573b4097976e8c196a52850590b98f58322924))
+
 ## [3.25.54](https://github.com/dachrisch/energy.consumption/compare/v3.25.53...v3.25.54) (2026-12-21)
 
 
