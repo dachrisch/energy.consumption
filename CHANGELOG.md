@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.25.61](https://github.com/dachrisch/energy.consumption/compare/v3.25.60...v3.25.61) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency mongoose to v9.14.2 ([#915](https://github.com/dachrisch/energy.consumption/issues/915)) ([610be65](https://github.com/dachrisch/energy.consumption/commit/610be65d8c0438a6d0381be3d8837604bd4acf46))
+
 ## [3.25.60](https://github.com/dachrisch/energy.consumption/compare/v3.25.59...v3.25.60) (2026-12-29)
 
 
